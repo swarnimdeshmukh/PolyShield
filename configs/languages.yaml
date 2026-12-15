@@ -1,0 +1,45 @@
+
+# PolyShield language scope.
+# Intended development and evaluation languages.
+# Inclusion does not imply experimentally validated support.
+
+languages:
+  - code: en
+    name: English
+    script: Latin
+
+  - code: es
+    name: Spanish
+    script: Latin
+
+  - code: fr
+    name: French
+    script: Latin
+
+  - code: de
+    name: German
+    script: Latin
+
+  - code: hi
+    name: Hindi
+    script: Devanagari
+
+  - code: ar
+    name: Arabic
+    script: Arabic
+
+  - code: zh
+    name: Chinese
+    script: Han
+
+  - code: ja
+    name: Japanese
+    script: Han+Hiragana+Katakana
+
+  - code: ru
+    name: Russian
+    script: Cyrillic
+
+split_policy:
+  prevent_document_family_leakage: true
+  prevent_template_leakage: true

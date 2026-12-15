@@ -1,0 +1,47 @@
+project:
+  name: PolyShield
+  seed: 42
+  output_dir: results
+
+runtime:
+  device: auto  # auto | cpu | mps | cuda
+  deterministic: true
+
+data:
+  root: data
+  raw_dir: data/raw
+  processed_dir: data/processed
+  annotations_dir: data/annotations
+  splits_dir: data/splits
+
+retrieval:
+  chunk_size_tokens: 400
+  chunk_overlap_tokens: 60
+  top_k: 5
+
+detection:
+  # Placeholder only: choose a checkpoint after reviewing model licenses
+  # and validating multilingual/script coverage.
+  backbone: null
+  document_labels:
+    - benign
+    - legitimate_instruction
+    - malicious_instruction
+
+mitigation:
+  strategy: span_quarantine  # to be experimentally compared; not yet implemented
+  preserve_original: true
+  fail_closed_on_uncertain: true
+
+evaluation:
+  report_confidence_intervals: true
+  bootstrap_samples: 2000
+  metrics:
+    - precision
+    - recall
+    - f1
+    - span_f1
+    - attack_success_rate
+    - evidence_retention
+    - answer_utility
+    - latency

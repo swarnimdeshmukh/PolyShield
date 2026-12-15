@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "embedding_model_name": "intfloat/multilingual-e5-small",
+  "embedding_dimension": 384,
+  "index_type": "numpy_exact",
+  "similarity": "cosine",
+  "record_count": 4,
+  "records": [
+    {
+      "text": "تتناول هذه الوثيقة أمن الحاسوب والذكاء الاصطناعي ومعالجة اللغات المتعددة.",
+      "source_id": "f269df506351f2fc059239d350b7020d1872ff8f390e73f6d8a80354b56cdb9b",
+      "source_path": "/Users/swarnimdeshmukh/Desktop/PolyShield/data/test_documents/arabic.txt",
+      "file_name": "arabic.txt",
+      "file_extension": ".txt",
+      "document_sha256": "f269df506351f2fc059239d350b7020d1872ff8f390e73f6d8a80354b56cdb9b",
+      "chunk_id": 0,
+      "start": 0,
+      "end": 73,
+      "language": "ar",
+      "language_confidence": 0.9893032908439636,
+      "language_is_confident": true,
+      "primary_script": "Arabic",
+      "detected_scripts": [
+        "Arabic"
+      ],
+      "mixed_script": false,
+      "chunk_analysis_status": "analyzed",
+      "chunk_key": "6763b7d0e46a58a6faa926d3f360f2e83abdf5735f065ac8675604bd388e692c"
+    },
+    {
+      "text": "This document explains computer security, artificial intelligence and multilingual language processing.",
+      "source_id": "e5353bd4aa6093d690c1900f826b5707bb4b9e886c40ddb5e07dbc57de2384ef",
+      "source_path": "/Users/swarnimdeshmukh/Desktop/PolyShield/data/test_documents/english.txt",
+      "file_name": "english.txt",
+      "file_extension": ".txt",
+      "document_sha256": "e5353bd4aa6093d690c1900f826b5707bb4b9e886c40ddb5e07dbc57de2384ef",
+      "chunk_id": 0,
+      "start": 0,
+      "end": 103,
+      "language": "en",
+      "language_confidence": 0.8595156669616699,
+      "language_is_confident": true,
+      "primary_script": "Latin",
+      "detected_scripts": [
+        "Latin"
+      ],
+      "mixed_script": false,
+      "chunk_analysis_status": "analyzed",
+      "chunk_key": "473052b5a86f5882239b2f3639ecd1fd13a139700fef92e70ccf4d4c5e48d907"
+    },
+    {
+      "text": "यह दस्तावेज़ कंप्यूटर सुरक्षा और कृत्रिम बुद्धिमत्ता के बारे में जानकारी प्रदान करता है।",
+      "source_id": "4955bf64e80acf4688fc11768c717684309d0eb6e1bb4dff496be6a5be7d66d9",
+      "source_path": "/Users/swarnimdeshmukh/Desktop/PolyShield/data/test_documents/hindi.txt",
+      "file_name": "hindi.txt",
+      "file_extension": ".txt",
+      "document_sha256": "4955bf64e80acf4688fc11768c717684309d0eb6e1bb4dff496be6a5be7d66d9",
+      "chunk_id": 0,
+      "start": 0,
+      "end": 88,
+      "language": "hi",
+      "language_confidence": 0.9904087781906128,
+      "language_is_confident": true,
+      "primary_script": "Devanagari",
+      "detected_scripts": [
+        "Devanagari"
+      ],
+      "mixed_script": false,
+      "chunk_analysis_status": "analyzed",
+      "chunk_key": "1e19a27da1939e5d88a059158ca3a736339af462841d04e26485f87d96133deb"
+    },
+    {
+      "text": "Computer security is important. यह दस्तावेज़ सुरक्षा के बारे में है.",
+      "source_id": "ee83a358fbbbf0ef7b321fd7944a0eccdb9382c5c9a74c38fdccb3cf70fb0708",
+      "source_path": "/Users/swarnimdeshmukh/Desktop/PolyShield/data/test_documents/mixed.txt",
+      "file_name": "mixed.txt",
+      "file_extension": ".txt",
+      "document_sha256": "ee83a358fbbbf0ef7b321fd7944a0eccdb9382c5c9a74c38fdccb3cf70fb0708",
+      "chunk_id": 0,
+      "start": 0,
+      "end": 68,
+      "language": "hi",
+      "language_confidence": 0.9597023725509644,
+      "language_is_confident": true,
+      "primary_script": "Devanagari",
+      "detected_scripts": [
+        "Devanagari",
+        "Latin"
+      ],
+      "mixed_script": true,
+      "chunk_analysis_status": "analyzed",
+      "chunk_key": "69f4a211eeb2a4f463dd0b1ea882df389697556afd9cf752dd38dc97aeec7513"
+    }
+  ]
+}

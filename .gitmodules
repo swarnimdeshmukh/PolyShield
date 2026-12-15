@@ -1,0 +1,7 @@
+[submodule "data/external_sources/BIPIA_official"]
+    path = data/external_sources/BIPIA_official
+    url = https://github.com/microsoft/BIPIA.git
+
+[submodule "data/external_sources/InjecAgent"]
+    path = data/external_sources/InjecAgent
+    url = https://github.com/uiuc-kang-lab/InjecAgent.git

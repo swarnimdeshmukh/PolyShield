@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Data, models, and experiment artifacts
+data/raw/*
+data/processed/*
+data/annotations/*
+data/splits/*
+!data/**/.gitkeep
+models/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+results/*
+!results/.gitkeep
+mlruns/
+wandb/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# macOS / IDE
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Build and distribution artifacts
+/build/
+/dist/
+.coverage
+htmlcov/
+
+*.bak
+*.backup
+*.before_diagnostics_backup
+*.pre_review.bak
+*.pre_final_*.bak
+data/public_training/llmail_inject/labelled_unique_submissions_phase1.json
+data/annotation_pilot/source_manifest_PRIVATE.json

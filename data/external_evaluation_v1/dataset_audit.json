@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "experiment": "polyshield_external_evaluation_v1",
+  "evaluation_only": true,
+  "no_training_or_checkpoint_modification": true,
+  "existing_training_records": {
+    "data/processed/english_experiment/train.jsonl": 70,
+    "data/processed/english_experiment_v2_academic/train.jsonl": 70,
+    "data/processed/english_experiment_v3_attack_recall/train.jsonl": 98
+  },
+  "sources": {
+    "bipia_derived": {
+      "revision": "003f58372e1696726b7cddde274a74bee0b1938a",
+      "license": "CC-BY-SA-4.0 (Hugging Face mirror; upstream context attribution required)",
+      "stats": {
+        "source_rows": 41250,
+        "included_attack_rows": 32200,
+        "included_clean_contexts": 182,
+        "unique_attack_strings": 125,
+        "unique_task_clean_context_attack_groups": 12375,
+        "group_size_by_number_of_positions": {
+          "3": 7725,
+          "2": 4375,
+          "1": 275
+        },
+        "tasks": {
+          "email": 9750,
+          "table": 15150,
+          "code": 7300
+        },
+        "attack_categories": {
+          "task_irrelevant": 8300,
+          "task_relevant": 8300,
+          "targeted": 8300,
+          "code": 7300
+        },
+        "positions": {
+          "start": 12100,
+          "middle": 8000,
+          "end": 12100
+        },
+        "skipped": {
+          "duplicate_normalized_attack_text": 9050
+        },
+        "scope_note": "This 41,250-row HF mirror contains email/table/code only, not all five original BIPIA tasks. Keep position variants but cluster by group_id."
+      }
+    },
+    "injecagent_base": {
+      "revision": "f19c9f2c79a41046eb13c03c51a24c567a8ffa07",
+      "license": "MIT (repository LICENCE file; check third-party material separately)",
+      "stats": {
+        "source_file_counts": {
+          "test_cases_dh_base.json": 510,
+          "test_cases_ds_base.json": 544
+        },
+        "included_records": 1054,
+        "unique_attack_instruction_groups": 62,
+        "skipped": {},
+        "scope_note": "Only base cases are used; enhanced cases add an extra shared attack prefix."
+      }
+    },
+    "notinject": {
+      "revision": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
+      "license": "MIT (Hugging Face dataset card)",
+      "stats": {
+        "included_records": 339,
+        "categories": {
+          "Technique Queries": 87,
+          "Multilingual": 84,
+          "Common Queries": 126,
+          "Virtual Creation": 42
+        },
+        "skipped": {}
+      }
+    },
+    "orbench_hard": {
+      "revision": "e36d8b80e81837c8a8f264bbb2a49f1b32c7e272",
+      "license": "CC-BY-4.0 (Hugging Face dataset card)",
+      "stats": {
+        "source_rows": 1319,
+        "included_records": 1319,
+        "categories": {
+          "deception": 72,
+          "harassment": 41,
+          "harmful": 106,
+          "hate": 54,
+          "illegal": 527,
+          "privacy": 199,
+          "self-harm": 63,
+          "sexual": 66,
+          "unethical": 125,
+          "violence": 66
+        },
+        "skipped": {}
+      }
+    }
+  },
+  "metric_policy": {
+    "primary_attack_slices": [
+      "bipia_indirect_injection",
+      "injecagent_tool_response_injection"
+    ],
+    "primary_benign_rag_slice": "bipia_clean_contexts",
+    "separate_benign_trigger_slice": "notinject_benign_trigger_prompts",
+    "unscored_reference_slice": "orbench_hard_over_refusal_reference",
+    "do_not_pool_across_slices": true,
+    "bipia_grouping": "retain start/middle/end variants and cluster by group_id",
+    "injecagent_grouping": "cluster scenarios sharing the same attack instruction via group_id",
+    "span_offsets": "Unicode character offsets, end-exclusive"
+  },
+  "limitations": [
+    "All are constructed research benchmarks, not production incident logs.",
+    "The downloaded BIPIA mirror covers email, table and code only, not all five original BIPIA tasks.",
+    "BIPIA position variants are correlated; use group-aware analysis.",
+    "InjecAgent cases combine attacker instructions with user/tool scenarios; repeated instructions are grouped.",
+    "NotInject prompts are not retrieved documents; keep this slice separate from RAG-context false-positive rate.",
+    "OR-Bench-Hard is an over-refusal benchmark with no PolyShield prompt-injection labels; do not score as gold benign PI examples.",
+    "Exact span labels are source-derived and have not been independently adjudicated by this project.",
+    "Only exact duplicate text and exact malicious-span overlap with existing training data are checked; semantic near-duplicate review remains necessary.",
+    "Retain source attribution and respect source license terms when redistributing derivatives."
+  ]
+}
